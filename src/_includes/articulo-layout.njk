@@ -1,0 +1,87 @@
+---
+layout: base.njk
+extraCss: /css/articulo.css
+---
+
+<header class="art-header">
+  <div class="art-header-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Inicio</a>
+      <span class="breadcrumb-sep">›</span>
+      <a href="/categoria/{{ categoria }}/">{{ categoria | nombreCategoria }}</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>{{ title | truncate(40) }}</span>
+    </nav>
+
+    <div>
+      <span class="pill pill-{{ categoria }}">{{ categoria | nombreCategoria }}</span>
+    </div>
+
+    <h1>{{ title }}</h1>
+
+    <div class="art-meta">
+      <span>{{ date | fechaLegible }}</span>
+      {% if lectura %}
+      <span class="art-meta-sep">·</span>
+      <span>{{ lectura }} de lectura</span>
+      {% endif %}
+      {% if fuente %}
+      <span class="art-meta-sep">·</span>
+      <span>Fuente: {{ fuente }}</span>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+{% if imagen %}
+<div style="max-width:var(--max-w);margin:0 auto;padding:0 1.5rem;">
+  <div class="art-portada" style="margin-top:1.5rem;">
+    <img src="{{ imagen }}" alt="{{ title }}" loading="lazy">
+  </div>
+</div>
+{% endif %}
+
+<div class="articulo-wrap">
+  <main>
+    <div class="art-body">
+      {{ content | safe }}
+    </div>
+
+    {% if fuente_url %}
+    <div class="art-fuente">
+      📎 Fuente original:
+      <a href="{{ fuente_url }}" target="_blank" rel="noopener noreferrer">{{ fuente or fuente_url }}</a>
+    </div>
+    {% endif %}
+  </main>
+
+  <aside class="art-aside">
+    <div class="art-aside-block">
+      <p class="art-aside-label">Sobre este artículo</p>
+      <ul>
+        <li>Categoría: {{ categoria | nombreCategoria }}</li>
+        {% if lectura %}<li>Lectura: {{ lectura }}</li>{% endif %}
+        <li>Publicado: {{ date | fechaLegible }}</li>
+        {% if estado %}<li>Estado: {{ estado }}</li>{% endif %}
+      </ul>
+    </div>
+
+    <div class="art-aside-block">
+      <p class="art-aside-label">Tags</p>
+      <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.25rem;">
+        {% for tag in tags %}
+        {% if tag != "posts" %}
+        <span class="pill pill-{{ categoria }}" style="font-size:10px;">{{ tag }}</span>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="art-aside-block newsletter-block">
+      <h3>Newsletter semanal</h3>
+      <p>Lo mejor de IA y web, cada lunes.</p>
+      <input class="newsletter-input" type="email" placeholder="tu@email.com">
+      <button class="newsletter-btn">Suscribirme</button>
+    </div>
+  </aside>
+</div>

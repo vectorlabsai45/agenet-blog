@@ -1,0 +1,139 @@
+{% set postsCat = collections.posts | filterByCategoria(catSlug) %}
+
+<div class="cat-hero">
+  <div class="cat-hero-inner">
+    <span class="pill pill-{{ catSlug }}">{{ catSlug | nombreCategoria }}</span>
+    <h1>{{ title }}</h1>
+    <p class="cat-hero-sub">{{ postsCat | length }} artículo{% if (postsCat | length) != 1 %}s{% endif %} publicados</p>
+  </div>
+</div>
+
+<div class="main-layout">
+  <main>
+    <div class="section-head">
+      <span class="section-head-label">{{ title }}</span>
+      <span class="section-head-line"></span>
+    </div>
+
+    {% if postsCat | length > 0 %}
+    <div class="posts-grid">
+      {% for post in postsCat %}
+      {% include "card-articulo.njk" %}
+      {% endfor %}
+    </div>
+    {% else %}
+    <p style="color:var(--text-muted);font-family:var(--font-mono);font-size:13px;padding:2rem 0;">
+      Todavía no hay artículos en esta categoría.
+    </p>
+    {% endif %}
+  </main>
+
+  <aside class="aside">
+    <div class="aside-block">
+      <h3>Categorías</h3>
+      <ul class="cat-list">
+        {% for cat in meta.categorias %}
+        {% set cnt = (collections.posts | filterByCategoria(cat.slug)) | length %}
+        <li>
+          <a href="/categoria/{{ cat.slug }}/" {% if cat.slug == catSlug %}aria-current="page"{% endif %}>
+            {{ cat.nombre }}
+            <span class="cat-count">{{ cnt }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="aside-block">
+      <div class="newsletter-block">
+        <h3>Newsletter semanal</h3>
+        <p>Lo mejor de IA y diseño web, cada lunes.</p>
+        <form
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          class="nl-form"
+          id="nl-form-cat"
+        >
+          <input type="hidden" name="access_key" value="2360883c-b8a3-417d-975c-1aaf7d2c45fe">
+          <input type="hidden" name="subject" value="[Agenet Blog] Nueva suscripción newsletter">
+          <input type="hidden" name="from_name" value="Agenet Blog Newsletter">
+          <input type="hidden" name="redirect" value="false">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <input class="newsletter-input" type="email" name="email" placeholder="tu@email.com" required autocomplete="email">
+          <label class="nl-consent">
+            <input type="checkbox" name="consent" required>
+            <span>Acepto la <a href="/privacidad/" target="_blank">Política de Privacidad</a></span>
+          </label>
+          <button class="newsletter-btn" type="submit">Suscribirme</button>
+          <p class="nl-success" hidden>¡Listo! Te avisamos cada lunes.</p>
+        </form>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<style>
+.cat-hero {
+  background: var(--dark-2);
+  border-bottom: 1px solid var(--border);
+  padding: 2.5rem 2rem 2rem;
+  position: relative; overflow: hidden;
+}
+.cat-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 20% 60%, rgba(124,58,237,0.10) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cat-hero-inner {
+  max-width: var(--max-w); margin: 0 auto;
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; gap: .75rem;
+}
+.cat-hero h1 {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 800; margin: 0;
+}
+.cat-hero-sub {
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);
+}
+.cat-list a[aria-current] { color: var(--white); }
+.nl-form { display: flex; flex-direction: column; gap: .6rem; }
+.nl-consent {
+  display: flex; align-items: flex-start; gap: .45rem;
+  font-size: 11px; color: var(--text-dim); cursor: pointer; line-height: 1.5;
+}
+.nl-consent input { accent-color: var(--accent); margin-top: 2px; flex-shrink: 0; }
+.nl-consent a { color: var(--accent-light); }
+.nl-success { font-family: var(--font-mono); font-size: 12px; color: #4ade80; margin: 0; }
+</style>
+
+<script>
+(function() {
+  const form = document.getElementById('nl-form-cat');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data.success) {
+        form.style.display = 'none';
+        const msg = form.nextElementSibling;
+        if (msg && msg.classList.contains('nl-success')) msg.hidden = false;
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'Suscribirme';
+      }
+    })
+    .catch(() => { btn.disabled = false; btn.textContent = 'Suscribirme'; });
+  });
+})();
+</script>

@@ -1,0 +1,4 @@
+{
+  "layout": "articulo-layout.njk",
+  "tags": ["posts"]
+}

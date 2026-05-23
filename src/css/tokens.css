@@ -1,0 +1,55 @@
+/* ── TOKENS — misma paleta que agent-digital-pro ── */
+:root {
+  /* Colores base */
+  --dark:        #08081A;
+  --dark-2:      #0e0e24;
+  --dark-3:      #14142e;
+  --white:       #ffffff;
+
+  /* Acento púrpura */
+  --purple:      #7C3AED;
+  --purple-lt:   #9D5CF6;
+  --purple-glow: rgba(124, 58, 237, 0.35);
+  --purple-dim:  rgba(124, 58, 237, 0.15);
+  --purple-mid:  rgba(124, 58, 237, 0.08);
+
+  /* Bordes */
+  --border:      rgba(124, 58, 237, 0.28);
+  --border-hl:   rgba(124, 58, 237, 0.70);
+  --border-sub:  rgba(255, 255, 255, 0.08);
+
+  /* Texto */
+  --text:        #ffffff;
+  --text-muted:  rgba(255, 255, 255, 0.55);
+  --text-dim:    rgba(255, 255, 255, 0.35);
+
+  /* Cards */
+  --card:        rgba(255, 255, 255, 0.04);
+  --card-hover:  rgba(255, 255, 255, 0.07);
+
+  /* Categorías — pills */
+  --cat-ia-bg:   rgba(124, 58, 237, 0.15);
+  --cat-ia-text: #c4b5fd;
+  --cat-ia-bd:   rgba(124, 58, 237, 0.40);
+
+  --cat-ag-bg:   rgba(16, 185, 129, 0.12);
+  --cat-ag-text: #6ee7b7;
+  --cat-ag-bd:   rgba(16, 185, 129, 0.35);
+
+  --cat-web-bg:  rgba(59, 130, 246, 0.12);
+  --cat-web-text:#93c5fd;
+  --cat-web-bd:  rgba(59, 130, 246, 0.35);
+
+  --cat-css-bg:  rgba(245, 158, 11, 0.12);
+  --cat-css-text:#fcd34d;
+  --cat-css-bd:  rgba(245, 158, 11, 0.35);
+
+  /* Tipografía */
+  --font-sans:  'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Espacios */
+  --radius:     10px;
+  --radius-sm:  6px;
+  --max-w:      900px;
+}

@@ -1,0 +1,13 @@
+{
+  "siteName": "Agenet Blog",
+  "siteDesc": "Noticias de IA, Agentes y Diseño Web para profesionales digitales LATAM",
+  "siteUrl": "https://blog.agenet-digital.com",
+  "autor": "Agenet Digital",
+  "twitter": "@agenet_digital",
+  "categorias": [
+    { "slug": "ia",      "nombre": "Inteligencia Artificial" },
+    { "slug": "agentes", "nombre": "Agentes de IA" },
+    { "slug": "web",     "nombre": "Diseño Web" },
+    { "slug": "css",     "nombre": "CSS & Animación" }
+  ]
+}
